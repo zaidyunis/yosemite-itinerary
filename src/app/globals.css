@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --pine: #1f3d2b;
+  --pine-deep: #14261a;
+  --lake: #2f6f8f;
+  --lake-bright: #3d8aad;
+  --granite: #4a4f55;
+  --granite-light: #8a9098;
+  --film: #c4894b;
+  --film-soft: #e2b07a;
+  --paper: #e8e0d4;
+  --paper-warm: #f0e8da;
+  --ink: #1c1a17;
+  --ink-soft: #3a3530;
+  --stamp: #8b3a2a;
+  --grain: rgba(28, 26, 23, 0.04);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-pine: var(--pine);
+  --color-pine-deep: var(--pine-deep);
+  --color-lake: var(--lake);
+  --color-lake-bright: var(--lake-bright);
+  --color-granite: var(--granite);
+  --color-granite-light: var(--granite-light);
+  --color-film: var(--film);
+  --color-film-soft: var(--film-soft);
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-stamp: var(--stamp);
+  --font-display: var(--font-oswald);
+  --font-body: var(--font-literata);
+  --font-stamp: var(--font-caveat);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(47, 111, 143, 0.12), transparent 45%),
+    radial-gradient(ellipse at 90% 10%, rgba(196, 137, 75, 0.14), transparent 40%),
+    linear-gradient(180deg, var(--paper-warm) 0%, var(--paper) 40%, #dfd6c8 100%);
+  color: var(--foreground);
+  font-family: var(--font-body), Georgia, serif;
+  min-height: 100%;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--film) 45%, white);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-display), Impact, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.font-stamp {
+  font-family: var(--font-stamp), cursive;
+}
+
+.map-fold {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(28, 26, 23, 0.03) 48%,
+      rgba(255, 255, 255, 0.25) 50%,
+      rgba(28, 26, 23, 0.03) 52%,
+      transparent 100%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 0%,
+      rgba(28, 26, 23, 0.02) 49%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(28, 26, 23, 0.02) 51%,
+      transparent 100%
+    );
+}
+
+@keyframes journal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-0.4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes pin-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  70% {
+    transform: translateY(-2px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes polaroid-settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(var(--tilt, -2deg)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt, -2deg)) scale(1);
+  }
+}
+
+.animate-journal {
+  animation: journal-in 0.7s ease-out both;
+}
+
+.animate-pin {
+  animation: pin-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-polaroid {
+  animation: polaroid-settle 0.65s ease-out both;
+}
+
+.leaflet-container {
+  font: inherit;
+  background: #c9d2c4;
+  z-index: 0;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 2px;
+  background: var(--paper-warm);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(28, 26, 23, 0.18);
+  border: 1px solid rgba(28, 26, 23, 0.12);
+}
+
+.leaflet-popup-tip {
+  background: var(--paper-warm);
+}
+
+.yt-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  border: 2px solid var(--paper-warm);
+  box-shadow: 0 2px 0 rgba(28, 26, 23, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--paper-warm);
+  transform: rotate(-4deg);
+}
+
+.yt-pin--lodging {
+  background: var(--stamp);
+}
+.yt-pin--hike {
+  background: var(--pine);
+}
+.yt-pin--food {
+  background: var(--film);
+  color: var(--ink);
+}
+.yt-pin--viewpoint {
+  background: var(--lake);
+}
+.yt-pin--drive {
+  background: var(--granite);
+}
