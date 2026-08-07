@@ -1,116 +1,174 @@
 import Link from "next/link";
-import { WeatherPanel } from "@/components/WeatherPanel";
+import Image from "next/image";
 import { lodging } from "@/data/lodging";
 import { trip } from "@/data/trip";
 import { formatRange } from "@/lib/dates";
 
+const chapters = [
+  {
+    href: "/itinerary",
+    label: "01 / Route",
+    title: "Itinerary",
+    copy: "Day by day from Irvine to the Sierra.",
+    image:
+      "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=80",
+    alt: "Yosemite valley vista",
+  },
+  {
+    href: "/map",
+    label: "02 / Ground",
+    title: "Map",
+    copy: "Lodging, trailheads, and stops.",
+    image:
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+    alt: "Alpine lake shoreline",
+  },
+  {
+    href: "/gallery",
+    label: "03 / Film",
+    title: "Gallery",
+    copy: "Mood board and trip roll.",
+    image:
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
+    alt: "Sunlight through pine forest",
+  },
+];
+
 export default function HomePage() {
   return (
     <main>
-      <section className="relative min-h-[100svh] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "linear-gradient(180deg, rgba(20,38,26,0.35) 0%, rgba(20,38,26,0.55) 45%, rgba(20,38,26,0.88) 100%), url('https://images.unsplash.com/photo-1515404929826-76fff9fef6fe?auto=format&fit=crop&w=2000&q=80')",
-          }}
+      {/* Hero */}
+      <section className="hero-grain relative min-h-[100svh] overflow-hidden">
+        <Image
+          src="https://images.unsplash.com/photo-1515404929826-76fff9fef6fe?auto=format&fit=crop&w=2000&q=80"
+          alt="El Capitan in Yosemite Valley"
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
         />
-        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20">
-          <p className="animate-journal font-stamp text-3xl text-film-soft">
-            road journal · summer &apos;26
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/15 to-ink/20" />
+        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1200px] flex-col justify-end px-6 pb-16 pt-28 md:px-8 md:pb-24">
+          <p className="animate-rise label text-bone/80">
+            Aug 8–13, 2026 · {trip.crew.join(" · ")}
           </p>
           <h1
-            className="animate-journal font-display mt-2 text-6xl leading-none tracking-[0.08em] text-paper-warm sm:text-8xl"
-            style={{ animationDelay: "80ms" }}
+            className="animate-rise font-display mt-4 max-w-xl text-6xl text-bone md:text-8xl"
+            style={{ animationDelay: "60ms" }}
           >
-            {trip.name}
+            YoseTahoe
           </h1>
-          <p
-            className="animate-journal mt-4 max-w-md text-lg text-paper-warm/90"
-            style={{ animationDelay: "140ms" }}
+          <Link
+            href="/itinerary"
+            className="animate-rise link-underline mt-8 w-fit text-sm text-bone"
+            style={{ animationDelay: "120ms" }}
           >
-            {trip.tagline}
-          </p>
-          <p
-            className="animate-journal font-display mt-3 text-sm tracking-[0.2em] text-film-soft"
-            style={{ animationDelay: "180ms" }}
-          >
-            {formatRange(trip.startDate, trip.endDate)} · {trip.partySize}{" "}
-            humans
-          </p>
-          <div
-            className="animate-journal mt-8 flex flex-wrap gap-3"
-            style={{ animationDelay: "220ms" }}
-          >
-            <Link
-              href="/itinerary"
-              className="font-display bg-film px-5 py-3 text-xs tracking-[0.18em] text-ink transition-colors hover:bg-film-soft"
-            >
-              Open the itinerary
-            </Link>
-            <Link
-              href="/map"
-              className="font-display border border-paper-warm/50 px-5 py-3 text-xs tracking-[0.18em] text-paper-warm transition-colors hover:bg-paper-warm/10"
-            >
-              See the map
-            </Link>
-          </div>
+            Open itinerary
+          </Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="animate-journal flex flex-wrap items-center justify-between gap-4 border-y border-ink/15 py-6">
-          {trip.route.map((stop, i) => (
-            <div key={stop.short} className="flex items-center gap-4">
-              <div>
-                <p className="font-display text-2xl tracking-[0.14em] text-pine">
-                  {stop.short}
-                </p>
-                <p className="font-stamp text-xl text-stamp">{stop.label}</p>
+      {/* Statement */}
+      <section className="section-pad px-6 md:px-8">
+        <p className="animate-rise mx-auto max-w-2xl text-center font-display text-3xl leading-[1.15] tracking-tight text-ink md:text-5xl">
+          Four days in granite and alpine water. Irvine to the Outpost, then north to Tahoe Vista.
+        </p>
+        <p className="label mx-auto mt-8 text-center">
+          {formatRange(trip.startDate, trip.endDate)}
+        </p>
+      </section>
+
+      {/* Chapters */}
+      <section className="border-t border-line bg-sand/50 section-pad">
+        <div className="mx-auto grid max-w-[1200px] gap-12 px-6 md:grid-cols-3 md:gap-8 md:px-8">
+          {chapters.map((chapter, i) => (
+            <Link
+              key={chapter.href}
+              href={chapter.href}
+              className="animate-rise group block"
+              style={{ animationDelay: `${i * 70}ms` }}
+            >
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Image
+                  src={chapter.image}
+                  alt={chapter.alt}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
               </div>
-              {i < trip.route.length - 1 ? (
-                <span className="hidden text-granite-light sm:inline">——</span>
-              ) : null}
-            </div>
+              <p className="label mt-5">{chapter.label}</p>
+              <h2 className="font-display mt-2 text-3xl tracking-tight text-ink">
+                {chapter.title}
+              </h2>
+              <p className="mt-2 text-sage">{chapter.copy}</p>
+            </Link>
           ))}
         </div>
+      </section>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="animate-journal" style={{ animationDelay: "100ms" }}>
-            <h2 className="font-display text-3xl tracking-[0.1em] text-pine">
-              Bases
+      {/* Forest band */}
+      <section className="bg-forest px-6 py-24 text-bone md:px-8 md:py-32">
+        <blockquote className="mx-auto max-w-3xl text-center font-display text-3xl leading-[1.15] tracking-tight md:text-5xl">
+          Leave no food in the car. Arrive early for parking. Share the driving.
+        </blockquote>
+      </section>
+
+      {/* Editorial row — lodging */}
+      <section className="section-pad">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 md:grid-cols-12 md:gap-12 md:px-8">
+          <div className="relative aspect-[4/5] md:col-span-7 md:aspect-[5/4]">
+            <Image
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80"
+              alt="Alpine mountains and lake"
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 58vw"
+            />
+          </div>
+          <div className="md:col-span-5">
+            <p className="label">04 / Bases</p>
+            <h2 className="font-display mt-3 text-4xl tracking-tight text-ink md:text-5xl">
+              Two stays
             </h2>
-            <ul className="mt-6 space-y-6">
+            <ul className="mt-8 space-y-8">
               {lodging.map((spot) => (
-                <li
-                  key={spot.id}
-                  className="map-fold border-l-4 border-lake pl-4"
-                >
-                  <p className="font-display text-sm tracking-[0.16em] text-lake">
+                <li key={spot.id} className="border-t border-line pt-6">
+                  <p className="label">
                     {spot.region === "yosemite" ? "Yosemite" : "Tahoe"}
                   </p>
-                  <p className="mt-1 text-xl text-ink">{spot.name}</p>
-                  <p className="mt-1 text-ink-soft">{spot.address}</p>
-                  <p className="font-stamp mt-2 text-xl text-stamp">
-                    in {spot.checkInTime.toLowerCase()} · out{" "}
+                  <p className="mt-2 text-xl text-ink">{spot.name}</p>
+                  <p className="mt-1 text-sm text-sage">{spot.address}</p>
+                  <p className="mt-2 text-sm text-ink">
+                    In {spot.checkInTime.toLowerCase()} · Out{" "}
                     {spot.checkOutTime.toLowerCase()}
                   </p>
                 </li>
               ))}
             </ul>
-            <Link
-              href="/logistics"
-              className="font-display mt-6 inline-block text-xs tracking-[0.16em] text-pine underline"
-            >
-              Full logistics →
+            <Link href="/logistics" className="link-underline mt-8 inline-block text-sm">
+              Full logistics
             </Link>
           </div>
+        </div>
+      </section>
 
+      {/* Secondary links row */}
+      <section className="topo-bg border-t border-line bg-sand/40 section-pad">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between md:px-8">
           <div>
-            <h2 className="font-display mb-4 text-3xl tracking-[0.1em] text-pine">
-              Skies
+            <p className="label">Also</p>
+            <h2 className="font-display mt-3 text-4xl tracking-tight">
+              Calendar & packing
             </h2>
-            <WeatherPanel compact />
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/calendar" className="btn-ghost">
+              Calendar
+            </Link>
+            <Link href="/packing" className="btn-ghost">
+              Packing
+            </Link>
           </div>
         </div>
       </section>

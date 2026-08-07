@@ -1,22 +1,18 @@
 type PageHeaderProps = {
-  eyebrow?: string;
+  label?: string;
   title: string;
-  description?: string;
+  detail?: string;
 };
 
-export function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
+export function PageHeader({ label, title, detail }: PageHeaderProps) {
   return (
-    <header className="animate-journal mb-10 max-w-2xl">
-      {eyebrow ? (
-        <p className="font-stamp text-2xl text-stamp">{eyebrow}</p>
-      ) : null}
-      <h1 className="font-display mt-1 text-4xl tracking-[0.06em] text-pine sm:text-5xl">
+    <header className="animate-rise mb-14 max-w-2xl pt-28 md:pt-32">
+      {label ? <p className="label mb-4">{label}</p> : null}
+      <h1 className="font-display text-5xl tracking-tight text-ink md:text-6xl">
         {title}
       </h1>
-      {description ? (
-        <p className="mt-3 text-lg leading-relaxed text-ink-soft">
-          {description}
-        </p>
+      {detail ? (
+        <p className="measure mt-5 text-lg text-sage">{detail}</p>
       ) : null}
     </header>
   );

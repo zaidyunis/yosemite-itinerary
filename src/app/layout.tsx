@@ -1,29 +1,24 @@
 import type { Metadata } from "next";
-import { Caveat, Literata, Oswald } from "next/font/google";
+import { Archivo_Narrow, Source_Sans_3 } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { trip } from "@/data/trip";
 import "./globals.css";
 
-const oswald = Oswald({
-  variable: "--font-oswald",
+const display = Archivo_Narrow({
+  variable: "--font-display-face",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
 });
 
-const literata = Literata({
-  variable: "--font-literata",
+const body = Source_Sans_3({
+  variable: "--font-body-face",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
 export const metadata: Metadata = {
-  title: `${trip.name} — Irvine · Yosemite · Tahoe`,
+  title: trip.name,
   description: trip.tagline,
 };
 
@@ -35,11 +30,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${oswald.variable} ${literata.variable} ${caveat.variable} h-full`}
+      className={`${display.variable} ${body.variable} h-full`}
     >
       <body className="flex min-h-full flex-col antialiased">
         <SiteNav />
         <div className="relative z-0 flex flex-1 flex-col">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

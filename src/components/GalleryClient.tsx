@@ -78,7 +78,7 @@ export function GalleryClient() {
   async function onUpload(fileList: FileList | null) {
     if (!fileList?.length) return;
     if (!configured) {
-      setMessage("Add Cloudinary env vars to enable uploads.");
+      setMessage("Cloudinary not configured.");
       return;
     }
 
@@ -116,38 +116,23 @@ export function GalleryClient() {
         LOCAL_KEY,
         JSON.stringify([...uploaded, ...existing]),
       );
-      setMessage(`Added ${uploaded.length} shot${uploaded.length > 1 ? "s" : ""} to the roll.`);
+      setMessage(`${uploaded.length} added.`);
       await refreshList();
     } catch {
-      setMessage("Upload failed — check the unsigned preset and try again.");
+      setMessage("Upload failed.");
     } finally {
       setUploading(false);
     }
   }
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-20">
       <section>
-        <h2 className="font-display text-2xl tracking-[0.12em] text-pine">
-          Mood board
-        </h2>
-        <p className="mt-2 max-w-xl text-ink-soft">
-          Pre-trip atmosphere. Replace these with your own frames in{" "}
-          <code className="text-sm">src/data/gallery.ts</code> whenever.
-        </p>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {moodBoard.map((img, i) => (
-            <figure
-              key={img.id}
-              className="animate-polaroid bg-paper-warm p-3 pb-8 shadow-[4px_6px_0_rgba(28,26,23,0.12)]"
-              style={
-                {
-                  animationDelay: `${i * 70}ms`,
-                  "--tilt": `${(i % 2 === 0 ? -2 : 2) + (i % 3) * 0.4}deg`,
-                } as React.CSSProperties
-              }
-            >
-              <div className="relative aspect-[4/5] overflow-hidden bg-granite/20">
+        <p className="label">Mood</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {moodBoard.map((img) => (
+            <figure key={img.id}>
+              <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                 <Image
                   src={img.src}
                   alt={img.alt}
@@ -156,30 +141,21 @@ export function GalleryClient() {
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
-              <figcaption className="font-stamp mt-3 text-center text-xl text-stamp">
-                {img.caption}
-              </figcaption>
             </figure>
           ))}
         </div>
       </section>
 
       <section>
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
           <div>
-            <h2 className="font-display text-2xl tracking-[0.12em] text-pine">
-              Trip roll
+            <p className="label">Trip roll</p>
+            <h2 className="font-display mt-2 text-3xl tracking-tight">
+              Uploads
             </h2>
-            <p className="mt-2 max-w-xl text-ink-soft">
-              Mid-trip uploads from everyone&apos;s phones. Tagged{" "}
-              <span className="font-stamp text-xl text-stamp">
-                {CLOUDINARY_TAG}
-              </span>
-              .
-            </p>
           </div>
-          <label className="font-display cursor-pointer bg-pine px-4 py-3 text-xs tracking-[0.16em] text-paper-warm transition-colors hover:bg-pine-deep">
-            {uploading ? "Uploading…" : "Add photos"}
+          <label className="btn-accent cursor-pointer">
+            {uploading ? "Uploading…" : "Upload"}
             <input
               type="file"
               accept="image/*"
@@ -195,35 +171,21 @@ export function GalleryClient() {
         </div>
 
         {!configured ? (
-          <p className="mt-4 border border-stamp/30 bg-film-soft/20 px-4 py-3 text-sm text-ink-soft">
-            Set{" "}
-            <code>NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME</code> and{" "}
-            <code>NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET</code> to unlock
-            uploads. See the README.
+          <p className="mt-4 text-sm text-sage">
+            Set Cloudinary env vars to enable uploads.
           </p>
         ) : null}
 
         {message ? (
-          <p className="font-stamp mt-3 text-xl text-stamp">{message}</p>
+          <p className="mt-4 text-sm text-sage">{message}</p>
         ) : null}
 
         {tripRoll.length === 0 ? (
-          <p className="mt-8 text-ink-soft">
-            No trip shots yet — be the first to drop a frame.
-          </p>
+          <p className="mt-10 text-sage">No shots yet.</p>
         ) : (
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {tripRoll.map((img, i) => (
-              <figure
-                key={img.public_id}
-                className="animate-polaroid bg-paper-warm p-3 pb-6 shadow-[4px_6px_0_rgba(28,26,23,0.12)]"
-                style={
-                  {
-                    animationDelay: `${i * 50}ms`,
-                    "--tilt": `${i % 2 === 0 ? 1.5 : -1.8}deg`,
-                  } as React.CSSProperties
-                }
-              >
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {tripRoll.map((img) => (
+              <figure key={img.public_id}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={toUrl(img)}

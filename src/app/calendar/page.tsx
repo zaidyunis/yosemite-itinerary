@@ -3,18 +3,17 @@ import { trip } from "@/data/trip";
 
 export default function CalendarPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <main className="mx-auto max-w-[1200px] px-6 pb-24 md:px-8">
       <PageHeader
-        eyebrow="timed truth"
+        label="06 / Time"
         title="Calendar"
-        description="Read-only embed of the shared Google Calendar. Add reservations, drive windows, and hard holds there — the site just shows them."
+        detail="Edit events in Google Calendar. This page is read-only."
       />
-
-      <div className="animate-journal overflow-hidden border-2 border-ink/20 bg-paper-warm shadow-[6px_6px_0_rgba(31,61,43,0.18)]">
+      <div className="overflow-hidden border border-line">
         <iframe
           title="YoseTahoe Google Calendar"
           src={trip.calendarEmbedUrl}
-          className="h-[70vh] min-h-[480px] w-full"
+          className="h-[70vh] min-h-[480px] w-full bg-bone"
         />
       </div>
     </main>

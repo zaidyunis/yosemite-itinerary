@@ -5,43 +5,43 @@ export type MoodImage = {
   caption: string;
 };
 
-/** Curated pre-trip mood board (Unsplash). Swap for your own shots anytime. */
+/** Curated pre-trip mood board (Unsplash). */
 export const moodBoard: MoodImage[] = [
   {
     id: "mood-elcap",
     src: "https://images.unsplash.com/photo-1515404929826-76fff9fef6fe?auto=format&fit=crop&w=1200&q=80",
     alt: "El Capitan in Yosemite Valley",
-    caption: "Granite wake-up call",
+    caption: "El Capitan",
   },
   {
     id: "mood-tunnel",
     src: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=80",
     alt: "Yosemite valley vista",
-    caption: "Tunnel View energy",
+    caption: "Valley",
   },
   {
     id: "mood-tahoe",
     src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
     alt: "Alpine lake and mountains",
-    caption: "Alpine blue shift",
+    caption: "Alpine",
   },
   {
     id: "mood-shore",
     src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
     alt: "Mountain lake shoreline",
-    caption: "North shore evenings",
+    caption: "Shore",
   },
   {
     id: "mood-road",
     src: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80",
     alt: "Road trip highway through mountains",
-    caption: "Atlas miles",
+    caption: "Highway",
   },
   {
     id: "mood-forest",
     src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
     alt: "Sunlight through pine forest",
-    caption: "Pine shade",
+    caption: "Forest",
   },
 ];
 

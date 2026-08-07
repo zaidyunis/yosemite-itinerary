@@ -39,44 +39,40 @@ export function PackingList() {
   }
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="font-stamp text-2xl text-stamp">
-          {doneCount} / {allIds.length} packed
+    <div className="space-y-12">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+        <p className="label text-ink">
+          {doneCount} / {allIds.length}
         </p>
         <button
           type="button"
           onClick={reset}
-          className="font-display border border-ink/20 bg-paper-warm px-3 py-2 text-[11px] tracking-[0.14em] text-ink-soft hover:border-stamp hover:text-stamp"
+          className="label link-underline text-sage hover:text-ink"
         >
-          Reset checks
+          Reset
         </button>
       </div>
 
-      {packing.map((category, index) => (
-        <section
-          key={category.id}
-          className="animate-journal map-fold border border-ink/10 bg-paper-warm/60 p-5"
-          style={{ animationDelay: `${index * 60}ms` }}
-        >
-          <h2 className="font-display text-xl tracking-[0.12em] text-pine">
+      {packing.map((category) => (
+        <section key={category.id}>
+          <h2 className="font-display text-2xl tracking-tight text-ink">
             {category.title}
           </h2>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-5 space-y-3 border-t border-line pt-5">
             {category.items.map((item) => {
               const on = Boolean(checked[item.id]);
               return (
                 <li key={item.id}>
-                  <label className="flex cursor-pointer items-start gap-3 text-base leading-snug">
+                  <label className="flex cursor-pointer items-start gap-3">
                     <input
                       type="checkbox"
                       checked={on}
                       onChange={() => toggle(item.id)}
-                      className="mt-1 size-4 accent-pine"
+                      className="mt-1.5 size-4 accent-[var(--accent)]"
                     />
                     <span
                       className={
-                        on ? "text-granite-light line-through" : "text-ink"
+                        on ? "text-sage line-through" : "text-ink"
                       }
                     >
                       {item.label}

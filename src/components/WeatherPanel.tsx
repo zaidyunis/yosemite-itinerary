@@ -37,7 +37,7 @@ export function WeatherPanel({ compact = false }: { compact?: boolean }) {
           setTahoe(t);
         }
       } catch {
-        if (!cancelled) setError("Weather unavailable right now.");
+        if (!cancelled) setError("Weather unavailable.");
       }
     })();
     return () => {
@@ -46,15 +46,11 @@ export function WeatherPanel({ compact = false }: { compact?: boolean }) {
   }, []);
 
   if (error) {
-    return (
-      <p className="font-stamp text-xl text-stamp">{error}</p>
-    );
+    return <p className="text-sage">{error}</p>;
   }
 
   if (!yose || !tahoe) {
-    return (
-      <p className="text-ink-soft">Checking the skies over granite and lake…</p>
-    );
+    return <p className="label">Loading forecast</p>;
   }
 
   const bundles = [
@@ -63,51 +59,44 @@ export function WeatherPanel({ compact = false }: { compact?: boolean }) {
   ];
 
   return (
-    <div className={`grid gap-4 ${compact ? "sm:grid-cols-2" : "md:grid-cols-2"}`}>
-      {bundles.map(({ key, data }, index) => {
+    <div className={`grid gap-8 ${compact ? "sm:grid-cols-2" : "md:grid-cols-2"}`}>
+      {bundles.map(({ key, data }) => {
         const emphasized = focus === key;
         return (
           <section
             key={key}
-            className={`animate-journal map-fold border border-ink/10 p-4 ${
-              emphasized
-                ? "bg-pine text-paper-warm"
-                : "bg-paper-warm/70 text-ink"
+            className={`border-t pt-6 ${
+              emphasized ? "border-accent" : "border-line"
             }`}
-            style={{ animationDelay: `${index * 80}ms` }}
           >
             <div className="flex items-baseline justify-between gap-2">
-              <h3 className="font-display text-sm tracking-[0.16em]">
-                {data.label}
-              </h3>
+              <h3 className="label text-ink">{data.label}</h3>
               {emphasized ? (
-                <span className="font-stamp text-lg text-film-soft">
-                  today&apos;s base
-                </span>
+                <span className="label text-accent">Today</span>
               ) : null}
             </div>
-            <p className="mt-2 font-display text-4xl tracking-wide">
+            <p className="font-display mt-3 text-5xl tracking-tight text-ink">
               {data.currentTemp != null ? `${data.currentTemp}°` : "—"}
-              <span className="ml-2 text-base tracking-normal opacity-80">
+              <span className="ml-3 text-lg font-normal text-sage">
                 {data.currentCode != null
                   ? weatherLabel(data.currentCode)
                   : ""}
               </span>
             </p>
-            <ul className="mt-4 space-y-1.5 text-sm">
+            <ul className="mt-6 space-y-2 text-sm">
               {data.days.slice(0, compact ? 3 : 5).map((day) => (
                 <li
                   key={day.date}
-                  className="flex items-center justify-between gap-2 border-t border-current/15 pt-1.5"
+                  className="flex items-center justify-between gap-3 border-t border-line pt-2 text-ink"
                 >
                   <span>{formatShortDate(day.date)}</span>
-                  <span className="opacity-80">
+                  <span className="text-sage">
                     {weatherLabel(day.weatherCode)}
                   </span>
                   <span>
                     {day.high}° / {day.low}°
                   </span>
-                  <span className="tabular-nums opacity-80">
+                  <span className="tabular-nums text-sage">
                     {day.precipChance}%
                   </span>
                 </li>

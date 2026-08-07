@@ -13,9 +13,9 @@ import { pins, pinTypeLabels, type PinType } from "@/data/pins";
 import { formatShortDate } from "@/lib/dates";
 
 const typeGlyph: Record<PinType, string> = {
-  lodging: "⌂",
+  lodging: "·",
   hike: "▲",
-  food: "◉",
+  food: "◦",
   viewpoint: "◎",
   drive: "→",
 };
@@ -23,10 +23,10 @@ const typeGlyph: Record<PinType, string> = {
 function makeIcon(type: PinType) {
   return L.divIcon({
     className: "",
-    html: `<div class="yt-pin yt-pin--${type} animate-pin">${typeGlyph[type]}</div>`,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
-    popupAnchor: [0, -14],
+    html: `<div class="yt-pin yt-pin--${type}">${typeGlyph[type]}</div>`,
+    iconSize: [22, 22],
+    iconAnchor: [11, 11],
+    popupAnchor: [0, -12],
   });
 }
 
@@ -39,7 +39,7 @@ function FitBounds({ ids }: { ids: string[] }) {
     if (filtered.length === 0) return;
     const bounds = L.latLngBounds(filtered.map((p) => [p.lat, p.lng]));
     map.fitBounds(bounds.pad(0.18));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- key captures ids
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, key]);
 
   return null;
@@ -70,7 +70,7 @@ export function TripMap() {
   }, []);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="flex flex-wrap gap-2">
         <FilterChip
           active={typeFilter === "all"}
@@ -94,7 +94,7 @@ export function TripMap() {
           active={dayFilter === "all"}
           onClick={() => setDayFilter("all")}
         >
-          Every day
+          All days
         </FilterChip>
         {allDays.map((day) => (
           <FilterChip
@@ -107,7 +107,7 @@ export function TripMap() {
         ))}
       </div>
 
-      <div className="animate-journal overflow-hidden border-2 border-ink/20 shadow-[6px_6px_0_rgba(31,61,43,0.2)]">
+      <div className="overflow-hidden border border-line">
         <MapContainer
           center={[38.2, -119.6]}
           zoom={6}
@@ -127,19 +127,17 @@ export function TripMap() {
             >
               <Popup>
                 <div className="space-y-1.5 p-0.5">
-                  <p className="font-display text-sm tracking-widest text-pine">
-                    {pin.label}
-                  </p>
-                  <p className="text-sm leading-snug text-ink-soft">
+                  <p className="text-sm font-medium text-ink">{pin.label}</p>
+                  <p className="text-sm leading-snug text-sage">
                     {pin.description}
                   </p>
                   <a
-                    className="inline-block font-display text-[11px] tracking-widest text-lake underline"
+                    className="link-underline inline-block text-xs"
                     href={`https://www.google.com/maps/search/?api=1&query=${pin.lat},${pin.lng}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Open in Google Maps
+                    Google Maps
                   </a>
                 </div>
               </Popup>
@@ -164,10 +162,10 @@ function FilterChip({
     <button
       type="button"
       onClick={onClick}
-      className={`font-display px-3 py-1.5 text-[11px] tracking-[0.14em] transition-colors ${
+      className={`label rounded-full border px-3 py-1.5 transition-colors duration-300 ${
         active
-          ? "bg-lake text-paper-warm"
-          : "border border-ink/15 bg-paper-warm/80 text-ink-soft hover:border-ink/30"
+          ? "border-ink bg-ink text-bone"
+          : "border-line text-sage hover:border-ink hover:text-ink"
       }`}
     >
       {children}

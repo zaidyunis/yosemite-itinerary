@@ -1,9 +1,10 @@
 export const trip = {
   name: "YoseTahoe",
-  tagline: "Irvine → granite → alpine blue → home",
+  tagline: "Irvine to Yosemite to Tahoe.",
   startDate: "2026-08-08",
   endDate: "2026-08-13",
   partySize: 4,
+  crew: ["Zaid", "Aidan", "Ryan", "TJ"] as const,
   startCity: "Irvine, CA",
   timezone: "America/Los_Angeles",
   calendarEmbedUrl:

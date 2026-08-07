@@ -6,99 +6,72 @@ import { formatDayLabel } from "@/lib/dates";
 
 export default function LogisticsPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <PageHeader
-        eyebrow="keys, codes, vibes"
-        title="Logistics"
-        description="Lodging facts, check-in windows, and weather for both bases. Keep screenshots of Airbnb messages handy offline."
-      />
+    <main className="mx-auto max-w-[1200px] px-6 pb-24 md:px-8">
+      <PageHeader label="05 / Stay" title="Logistics" />
 
-      <div className="space-y-8">
-        {lodging.map((spot, index) => (
-          <section
-            key={spot.id}
-            className="animate-journal map-fold border border-ink/10 bg-paper-warm/70 p-6"
-            style={{ animationDelay: `${index * 80}ms` }}
-          >
-            <p className="font-display text-xs tracking-[0.2em] text-lake">
-              {spot.region === "yosemite" ? "Yosemite base" : "Tahoe base"}
+      <div className="grid gap-12 md:grid-cols-2">
+        {lodging.map((spot) => (
+          <section key={spot.id} className="border-t border-line pt-8">
+            <p className="label">
+              {spot.region === "yosemite" ? "Yosemite" : "Tahoe"}
             </p>
-            <h2 className="font-display mt-2 text-3xl tracking-[0.08em] text-pine">
+            <h2 className="font-display mt-3 text-3xl tracking-tight text-ink">
               {spot.name}
             </h2>
-            <p className="font-stamp mt-1 text-2xl text-stamp">
-              hosted by {spot.host}
-            </p>
-            <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+            <p className="mt-2 text-sm text-sage">Hosted by {spot.host}</p>
+
+            <dl className="mt-8 space-y-5 text-sm">
               <div>
-                <dt className="font-display text-[11px] tracking-[0.16em] text-granite">
-                  Address
-                </dt>
-                <dd className="mt-1">
+                <dt className="label">Address</dt>
+                <dd className="mt-2">
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.address)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-ink underline decoration-lake/40 underline-offset-2"
+                    className="link-underline"
                   >
                     {spot.address}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="font-display text-[11px] tracking-[0.16em] text-granite">
-                  Check-in
-                </dt>
-                <dd className="mt-1">
+                <dt className="label">Check-in</dt>
+                <dd className="mt-2">
                   {formatDayLabel(spot.checkIn)} · {spot.checkInTime}
                 </dd>
               </div>
               <div>
-                <dt className="font-display text-[11px] tracking-[0.16em] text-granite">
-                  Checkout
-                </dt>
-                <dd className="mt-1">
+                <dt className="label">Checkout</dt>
+                <dd className="mt-2">
                   {formatDayLabel(spot.checkOut)} · {spot.checkOutTime}
                 </dd>
               </div>
               <div>
-                <dt className="font-display text-[11px] tracking-[0.16em] text-granite">
-                  Notes
-                </dt>
-                <dd className="mt-1 text-ink-soft">{spot.notes}</dd>
+                <dt className="label">Notes</dt>
+                <dd className="mt-2 text-sage">{spot.notes}</dd>
               </div>
             </dl>
           </section>
         ))}
       </div>
 
-      <section className="mt-14">
-        <h2 className="font-display mb-4 text-3xl tracking-[0.1em] text-pine">
-          Weather desks
+      <section className="mt-24 border-t border-line pt-16">
+        <p className="label">Weather</p>
+        <h2 className="font-display mt-3 mb-8 text-3xl tracking-tight">
+          Forecast
         </h2>
         <WeatherPanel />
       </section>
 
-      <section className="animate-journal mt-14 border border-ink/10 bg-pine px-6 py-6 text-paper-warm">
-        <h2 className="font-display text-xl tracking-[0.12em]">
-          Quick notes
-        </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-paper-warm/90">
+      <section className="mt-24 border-t border-line pt-12">
+        <p className="label">Field notes</p>
+        <ul className="measure mt-6 space-y-3 text-sage">
           <li>
-            Starting from {trip.startCity}. Yosemite first, Tahoe second, home
-            Thursday.
+            Start in {trip.startCity}. Crew: {trip.crew.join(", ")}.
           </li>
-          <li>
-            Never leave food or scented stuff in the car overnight in Yosemite.
-          </li>
-          <li>
-            Sand Harbor and popular Tahoe lots can need early arrival or timed
-            entry — have a beach backup.
-          </li>
-          <li>
-            Emergency: 911 · Yosemite emergency in-park also via rangers /
-            visitor centers.
-          </li>
+          <li>No food left in the car overnight in Yosemite.</li>
+          <li>Busy Tahoe lots fill early. Have a backup beach.</li>
+          <li>Emergency: 911</li>
         </ul>
       </section>
     </main>

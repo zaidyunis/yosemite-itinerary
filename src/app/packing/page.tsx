@@ -3,11 +3,11 @@ import { PackingList } from "@/components/PackingList";
 
 export default function PackingPage() {
   return (
-    <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
+    <main className="mx-auto max-w-[720px] px-6 pb-24 md:px-8">
       <PageHeader
-        eyebrow="don't forget the socks"
+        label="07 / Kit"
         title="Packing"
-        description="Checks stay on this device (localStorage). Each phone keeps its own list — perfect for four people packing in parallel."
+        detail="Checks stay on this device."
       />
       <PackingList />
     </main>

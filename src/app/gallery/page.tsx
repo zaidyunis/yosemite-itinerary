@@ -3,12 +3,8 @@ import { GalleryClient } from "@/components/GalleryClient";
 
 export default function GalleryPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <PageHeader
-        eyebrow="disposable energy"
-        title="Gallery"
-        description="Mood board up top, live trip roll below. Upload mid-drive or mid-swim — film grain optional, vibes mandatory."
-      />
+    <main className="mx-auto max-w-[1200px] px-6 pb-24 md:px-8">
+      <PageHeader label="03 / Film" title="Gallery" />
       <GalleryClient />
     </main>
   );

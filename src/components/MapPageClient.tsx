@@ -7,8 +7,8 @@ const TripMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[60vh] min-h-[360px] items-center justify-center border-2 border-ink/20 bg-paper-warm/60">
-        <p className="font-stamp text-2xl text-stamp">Unfolding the atlas…</p>
+      <div className="flex h-[60vh] min-h-[360px] items-center justify-center border border-line bg-sand/40">
+        <p className="label">Loading map</p>
       </div>
     ),
   },
